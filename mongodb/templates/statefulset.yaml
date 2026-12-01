@@ -11,6 +11,7 @@ metadata:
     tier: database 
 spec:
   replicas: 1
+  serviceName: mongodb-headless
   selector:
     matchLabels:
       project: roboshop
@@ -35,7 +36,6 @@ spec:
   volumeClaimTemplates:
     - metadata:
         name: mongodb-volume
-        namespace: roboshop
       spec:
         accessModes: ["ReadWriteOnce"]
         storageClassName: roboshop-sc
