@@ -35,6 +35,7 @@ spec:
   volumeClaimTemplates:
     - metadata:
         name: mongodb-volume
+        namespace: roboshop
       spec:
         accessModes: ["ReadWriteOnce"]
         storageClassName: roboshop-sc
