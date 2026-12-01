@@ -10,6 +10,7 @@ metadata:
     tier: database 
 spec:
   replicas: 1
+  serviceName: mongodb-headless
   selector:
     matchLabels:
       project: roboshop
