@@ -1,0 +1,3 @@
+deployment:
+  imageUrl: srinunaik208/user
+  imageVersion: v5

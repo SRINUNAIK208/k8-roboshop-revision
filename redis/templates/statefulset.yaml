@@ -27,7 +27,7 @@ spec:
     spec:
      containers:
       -  name: redis
-         image: srinunaik208/redis:v5 
+         image: {{ .Values.StatefulSet.imageUrl}}:{{ .Values.StatefulSet.imageVersion }}
          volumeMounts:
          - name: redis-volume
            mountPath: /data

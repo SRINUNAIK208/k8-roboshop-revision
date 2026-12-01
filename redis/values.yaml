@@ -1,5 +1,5 @@
 StatefulSet:
-  imageUrl: srinunaik208/rabbitmq
+  imageUrl: srinunaik208/redis
   imageVersion: v5
 service:
-  port: 5672
+  port: 6379

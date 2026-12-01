@@ -1,5 +1,5 @@
 apiVersion: 
-name: rabbitmq 
+name: redis 
 version: 1.0.0 
 appVersion: 1.0.0
-description: rabbitmq application deploying using helm
+description: redsi application deploying using helm
