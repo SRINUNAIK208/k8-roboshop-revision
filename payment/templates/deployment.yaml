@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment 
+  namespace: roboshop 
+  labels:
+    project: roboshop
+    env: dev 
+    component: payment
+    tier: backend 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev 
+      component: payment
+      tier: backend
+  template:
+    metadata:
+     labels:
+      project: roboshop
+      env: dev 
+      component: payment
+      tier: backend
+    spec:
+     containers:
+       - name: payment
+         image: {{ .Values.deployment.imageUrl}}:{{ .Values.deployment.imageVersion }}  
+         envFrom:
+         - configMapRef:
+             name: payment
+         - secretRef:
+             name: payment
+         resources:
+           requests:
+             memory: "300Mi"
+             cpu: "300m"
+           limits:
+             memory: "500Mi"
+             cpu: "500m"

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user 
+  namespace: roboshop 
+  labels:
+    project: roboshop
+    env: dev 
+    component: user
+    tier: backend 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev 
+      component: user
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev 
+        component: user
+        tier: backend
+    spec:
+     containers:
+      -  name: user
+         image: srinunaik208/user:v5 
+         envFrom:
+         - configMapRef:
+             name: user
+         resources:
+           requests: 
+             memory: "300Mi"
+             cpu: "300m"
+           limits:
+             memory: "500Mi"
+             cpu: "500m"

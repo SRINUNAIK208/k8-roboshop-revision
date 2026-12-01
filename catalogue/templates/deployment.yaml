@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue 
+  namespace: roboshop 
+  labels:
+    project: roboshop
+    env: dev 
+    component: catalogue
+    tier: backend 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev 
+      component: catalogue
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev 
+        component: catalogue
+        tier: backend
+    spec:
+      containers:
+       - name: catalogue
+         image: {{ .Values.deployment.imageUrl}}:{{ .Values.deployment.imageVersion }} 
+         envFrom:
+         - configMapRef:
+             name: catalogue
+         resources:
+           requests: 
+             memory: "300Mi"
+             cpu: "300m"
+           limits:
+             memory: "500Mi"
+             cpu: "500m"

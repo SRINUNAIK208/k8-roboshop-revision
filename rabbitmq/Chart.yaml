@@ -1,0 +1,5 @@
+apiVersion: 
+name: rabbitmq 
+version: 1.0.0 
+appVersion: 1.0.0
+description: rabbitmq application deploying using helm

@@ -1,0 +1,5 @@
+deployment:
+  imageUrl: srinunaik208/payment
+  imageVersion: v5
+service:
+  port: 8080

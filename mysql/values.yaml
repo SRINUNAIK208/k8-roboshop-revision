@@ -1,0 +1,5 @@
+StatefulSet:
+  imageUrl: srinunaik208/mysql
+  imageVersion: v5
+service:
+  port: 3306

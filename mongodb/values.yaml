@@ -1,0 +1,5 @@
+StatefulSet:
+  imageUrl: srinunaik208/mongodb
+  imageVersion: v5
+service:
+  port: 27017

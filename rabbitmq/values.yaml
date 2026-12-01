@@ -1,0 +1,5 @@
+StatefulSet:
+  imageUrl: srinunaik208/rabbitmq
+  imageVersion: v5
+service:
+  port: 5672
