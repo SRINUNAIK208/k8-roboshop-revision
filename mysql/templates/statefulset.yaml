@@ -10,7 +10,7 @@ metadata:
     tier: database 
 spec:
   replicas: 1
-  serviceName: mongodb-headless
+  serviceName: mysql-headless
   selector:
     matchLabels:
       project: roboshop
@@ -34,12 +34,12 @@ spec:
          volumeMounts:
          - name: mysql-volume
            mountPath: /var/lib/mysql
-    volumeClaimTemplates:
-    - metadata:
-        name: mysql-volume
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        storageClassName: roboshop-sc
-        resources:
-          requests:
-            storage: 2Gi
+  volumeClaimTemplates:
+  - metadata:
+      name: mysql-volume
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: roboshop-sc
+      resources:
+        requests:
+          storage: 2Gi
