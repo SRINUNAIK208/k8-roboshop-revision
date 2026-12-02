@@ -88,6 +88,7 @@ metadata:
     component: frontend
     tier: frontend
 spec:
+  serviceAccountName: aws-load-balancer-controller
   replicas: 1
   selector:
     matchLabels:
