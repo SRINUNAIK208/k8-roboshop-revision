@@ -88,7 +88,6 @@ metadata:
     component: frontend
     tier: frontend
 spec:
-  serviceAccountName: aws-load-balancer-controller
   replicas: 1
   selector:
     matchLabels:
@@ -180,5 +179,5 @@ spec:
   serviceRef:
     name: frontend # Name of your Kubernetes Service
     port: 80               # Service port to route traffic to
-  targetGroupARN: arn:aws:elasticloadbalancing:us-east-1:388343452532:targetgroup/roboshop-dev-frontend/5799a506ae51749a
+  targetGroupARN: arn:aws:elasticloadbalancing:us-east-1:388343452532:targetgroup/roboshop-dev-frontend/4c6e3862446d5109
   targetType: ip 
